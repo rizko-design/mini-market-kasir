@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Kasir flash mart</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <header class="app-header">
+      <div class="brand-panel">
+        <div class="brand-badge">flash mart</div>
+        <h1>Dashboard Kasir</h1>
+        <p>Kelola produk, stok, kasir, dan transaksi.</p>
+      </div>
+      <div class="user-panel">
+        <div>
+          <span>Selamat datang,</span>
+          <strong id="userNameDisplay">-</strong>
+        </div>
+        <button id="logoutButton" class="secondary-button">Logout</button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <div class="left-column">
+        <section class="catalog">
+          <div class="section-header">
+            <h2>Inventaris Produk</h2>
+            <p>Daftar produk yang tersedia beserta stok dan harga.</p>
+          </div>
+          <div class="catalog-actions">
+            <input id="productSearch" type="search" placeholder="Cari nama produk atau SKU..." />
+          </div>
+          <div id="productList" class="product-grid"></div>
+        </section>
+
+        <section id="stockPanel" class="stock-panel">
+          <div class="section-header">
+            <h2>Manajemen Barang</h2>
+            <p>Tambah produk baru dan kelola stok masuk/keluar.</p>
+          </div>
+          <div class="stock-manager">
+            <div class="stock-form">
+              <h3>Tambah Barang Baru</h3>
+              <label for="newProductSku">SKU Produk</label>
+              <input id="newProductSku" type="text" placeholder="Contoh: BR-009" />
+              <label for="newProductName">Nama Produk</label>
+              <input id="newProductName" type="text" placeholder="Contoh: Sabun Mandi" />
+              <label for="newProductPrice">Harga</label>
+              <input id="newProductPrice" type="number" min="0" placeholder="Contoh: 12000" />
+              <label for="newProductStock">Stok Awal</label>
+              <input id="newProductStock" type="number" min="0" placeholder="Contoh: 20" />
+              <label for="newProductDescription">Deskripsi</label>
+              <input id="newProductDescription" type="text" placeholder="Deskripsi singkat produk" />
+              <button id="addProductButton" class="secondary-button">Tambahkan Barang</button>
+            </div>
+
+            <div class="stock-movement-form">
+              <h3>Pergerakan Stok</h3>
+              <label for="stockProductSelect">Pilih Produk</label>
+              <select id="stockProductSelect"></select>
+              <label for="stockMovementType">Jenis Pergerakan</label>
+              <select id="stockMovementType">
+                <option value="in">Stok Masuk</option>
+                <option value="out">Stok Keluar</option>
+              </select>
+              <label for="stockMovementQty">Jumlah</label>
+              <input id="stockMovementQty" type="number" min="1" placeholder="Jumlah" />
+              <label for="stockMovementNote">Catatan</label>
+              <input id="stockMovementNote" type="text" placeholder="Catatan opsional" />
+              <button id="applyStockMovementButton" class="secondary-button">Simpan Pergerakan</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="employeePanel" class="employee-panel hidden">
+          <div class="section-header">
+            <h2>Manajemen Karyawan</h2>
+            <p>Tambah dan kelola akun kasir serta admin.</p>
+          </div>
+          <div class="stock-form">
+            <h3>Tambah Karyawan</h3>
+            <label for="newUserUsername">Username</label>
+            <input id="newUserUsername" type="text" placeholder="Contoh: kasir2" />
+            <label for="newUserName">Nama</label>
+            <input id="newUserName" type="text" placeholder="Contoh: Rina" />
+            <label for="newUserPassword">Password</label>
+            <input id="newUserPassword" type="password" placeholder="Password" />
+            <label for="newUserRole">Role</label>
+            <select id="newUserRole">
+              <option value="kasir">Kasir</option>
+              <option value="admin">Admin</option>
+            </select>
+            <button id="addUserButton" class="secondary-button">Tambah Karyawan</button>
+          </div>
+          <div id="employeeList" class="employee-list"></div>
+        </section>
+      </div>
+
+      <div class="right-column">
+        <section class="cart-panel">
+          <div class="section-header">
+            <h2>Keranjang & Transaksi</h2>
+            <p>Tambahkan produk ke keranjang dan proses pembayaran pelanggan.</p>
+          </div>
+          <div id="cartItems" class="cart-items"></div>
+          <div class="cart-summary">
+            <div class="summary-row">
+              <span>Total Item</span>
+              <strong id="cartCount">0</strong>
+            </div>
+            <div class="summary-row">
+              <span>Total Bayar</span>
+              <strong id="cartTotal">Rp 0</strong>
+            </div>
+            <button id="clearCartButton" class="secondary-button">Bersihkan Keranjang</button>
+          </div>
+          <div class="payment-box">
+            <h3>Bayar</h3>
+            <label for="customerName">Nama Pelanggan</label>
+            <input id="customerName" type="text" placeholder="Contoh: Budi" />
+            <label for="cashInput">Tunai diterima</label>
+            <input id="cashInput" type="number" min="0" placeholder="Masukkan jumlah tunai" />
+            <div class="summary-row">
+              <span>Kembalian</span>
+              <strong id="changeAmount">Rp 0</strong>
+            </div>
+            <div id="paymentMessage" class="payment-message">Tambahkan barang untuk melanjutkan pembayaran.</div>
+            <button id="checkoutButton" class="primary-button">Bayar dan Cetak Struk</button>
+          </div>
+        </section>
+
+        <section class="history-panel">
+          <div class="section-header">
+            <h2>Riwayat Transaksi</h2>
+            <p>Transaksi terakhir disimpan ke database.</p>
+          </div>
+          <div id="transactionHistory" class="transaction-history"></div>
+        </section>
+
+        <section class="sales-panel">
+          <div class="section-header">
+            <h2>Analisis Penjualan</h2>
+            <p>Ringkasan performa penjualan dan produk terlaris.</p>
+          </div>
+          <div id="salesReport" class="transaction-history"></div>
+        </section>
+      </div>
+    </main>
+
+    <aside class="receipt-panel hidden" id="receiptPanel">
+      <div class="receipt-header">
+        <h2>Struk Transaksi</h2>
+        <span id="transactionNumber" class="receipt-tag">No. Transaksi: -</span>
+      </div>
+      <div class="receipt-content" id="receiptContent"></div>
+      <div class="receipt-actions">
+        <button id="printReceiptButton" class="secondary-button">Cetak Struk</button>
+        <button id="newTransactionButton" class="primary-button">Transaksi Baru</button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

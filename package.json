@@ -1,0 +1,15 @@
+{
+  "name": "mini-market-kasir",
+  "version": "1.1.0",
+  "description": "A mini market cashier app with login, inventory input/output, and SQLite database.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.18.4",
+    "sqlite3": "^5.1.6"
+  }
+}
